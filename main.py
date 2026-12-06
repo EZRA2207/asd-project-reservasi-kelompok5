@@ -20,6 +20,7 @@ from fitur.hapus_reservasi import hapus_reservasi
 # Import fungsi fitur R2 sampai R4 (Tahap 2)
 from riwayat import (
     tampilkan_semua_riwayat,
+    tampilkan_riwayat_per_reservasi,
 )
 
 def main():
@@ -37,6 +38,7 @@ def main():
         print("5. Filter Reservasi Berdasarkan Status")
         print("6. Hapus Reservasi")
         print("7. Tampilkan Seluruh Riwayat")
+        print("8. Tampilkan Riwayat per Reservasi")
         print("0. Keluar")
         print("-" * 40)
 
@@ -62,6 +64,9 @@ def main():
             
         elif pilihan == "7":
             tampilkan_semua_riwayat()
+            
+        elif pilihan == "8":
+            tampilkan_riwayat_per_reservasi()
 
         elif pilihan == "0":
             print("\nProgram diberhentikan. Terima kasih!\n")

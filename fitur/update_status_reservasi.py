@@ -2,7 +2,7 @@
 Sistem Reservasi - Tahap 1
 Fitur: F4 Update Status Reservasi
 """
-
+from riwayat import catat_riwayat
 
 PILIHAN_STATUS = {
     "1": "Aktif",
@@ -100,6 +100,13 @@ def update_status_reservasi(daftar_reservasi: list) -> None:
         print(
             f"Status reservasi {reservasi.get('kode_reservasi', '-')} "
             f"berhasil diubah menjadi '{status_baru}'."
+        )
+        catat_riwayat(
+            aksi="UBAH_STATUS",
+            kode_reservasi=reservasi.get("kode_reservasi", "-"),
+            nama_pemesan=reservasi.get("nama_pemesan", "-"),
+            nilai_lama=status_lama,
+            nilai_baru=status_baru,
         )
     else:
         print("Update status dibatalkan.")
