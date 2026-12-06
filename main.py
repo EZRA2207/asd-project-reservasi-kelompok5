@@ -17,6 +17,10 @@ from fitur.update_status_reservasi import update_status_reservasi
 from fitur.filter_reservasi_berdasarkan_status import filter_reservasi_berdasarkan_status
 from fitur.hapus_reservasi import hapus_reservasi
 
+# Import fungsi fitur R2 sampai R4 (Tahap 2)
+from riwayat import (
+    tampilkan_semua_riwayat,
+)
 
 def main():
     # Menyimpan data reservasi selama program berjalan
@@ -32,6 +36,7 @@ def main():
         print("4. Update Status Reservasi")
         print("5. Filter Reservasi Berdasarkan Status")
         print("6. Hapus Reservasi")
+        print("7. Tampilkan Seluruh Riwayat")
         print("0. Keluar")
         print("-" * 40)
 
@@ -54,6 +59,9 @@ def main():
 
         elif pilihan == "6":
             hapus_reservasi(daftar_reservasi)
+            
+        elif pilihan == "7":
+            tampilkan_semua_riwayat()
 
         elif pilihan == "0":
             print("\nProgram diberhentikan. Terima kasih!\n")

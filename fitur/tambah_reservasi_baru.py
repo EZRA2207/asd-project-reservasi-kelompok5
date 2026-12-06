@@ -3,6 +3,7 @@ Fitur: F1 Tambah Reservasi Baru (Konsep Restoran)
 """
 
 import sys
+from riwayat import catat_riwayat
 
 def generate_kode_reservasi(daftar_reservasi: list) -> str:
     nomor = len(daftar_reservasi) + 1
@@ -210,8 +211,19 @@ def tambah_reservasi(daftar_reservasi: list) -> None:
 
 
     print(f"\nReservasi {kode_reservasi} atas nama {nama_pemesan} berhasil ditambahkan.")
+    
+    # --- CATAT RIWAYAT (R1) ---
+    catat_riwayat(
+        aksi="TAMBAH",
+        kode_reservasi=kode_reservasi,
+        nama_pemesan=nama_pemesan,
+        nilai_lama="-",
+        nilai_baru=f"{jenis}; {tanggal}",
+    )
+
     print("\nProgram penambahan reservasi baru selesai.\n")
     return
+
 
 # --- MENU UTAMA ---
 def main():
@@ -238,5 +250,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-
 
