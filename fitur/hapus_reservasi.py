@@ -1,3 +1,5 @@
+from riwayat import catat_riwayat
+
 def hapus_reservasi(daftar_reservasi: list) -> None:
     """Menghapus reservasi berdasarkan kode dengan konfirmasi pengguna."""
 
@@ -44,6 +46,13 @@ def hapus_reservasi(daftar_reservasi: list) -> None:
             f"Reservasi {reservasi_ditemukan['kode_reservasi']} "
             f"atas nama {reservasi_ditemukan['nama_pemesan']} "
             "berhasil dihapus dari sistem."
+        )
+        catat_riwayat(
+            aksi="HAPUS",
+            kode_reservasi=kode_hapus,
+            nama_pemesan=nama_hapus,
+            nilai_lama=ringkasan_hapus,
+            nilai_baru="-",
         )
     else:
         print("Penghapusan dibatalkan.")
