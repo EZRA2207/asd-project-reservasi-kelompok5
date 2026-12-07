@@ -41,6 +41,16 @@ def record_action(action):
 
     print("Aksi berhasil direkam:", action)
 
+    # Membatalkan aksi terakhir
+def undo_terakhir():
+    if undo_stack.is_empty():
+        print("Tidak ada aksi untuk dibatalkan")
+        return None
+
+    aksi = undo_stack.pop()
+    print("Aksi dibatalkan:", aksi)
+    return aksi
+
 
 record_action("Menambahkan reservasi A")
 record_action("Menambahkan reservasi B")
@@ -57,3 +67,23 @@ def lihat_aksi_terakhir():
     aksi = undo_stack.peek()
     print("Aksi terakhir:", aksi)
     return aksi
+# Pengujian fungsi Undo
+
+print("\n=== PENGUJIAN UNDO ===")
+
+# Merekam beberapa aksi
+record_action("Menambahkan reservasi A")
+record_action("Menambahkan reservasi B")
+record_action("Mengubah reservasi A")
+
+# Melihat aksi terakhir
+lihat_aksi_terakhir()
+
+# Membatalkan aksi terakhir
+undo_terakhir()
+
+# Melihat aksi setelah Undo
+lihat_aksi_terakhir()
+
+# Menampilkan seluruh isi Stack
+print("Isi Stack:", undo_stack.items)
