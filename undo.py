@@ -47,3 +47,13 @@ record_action("Menambahkan reservasi B")
 
 print("Undo Stack:", undo_stack.items)
 print("Redo Stack:", redo_stack.items)
+
+# Melihat aksi terakhir tanpa menghapusnya
+def lihat_aksi_terakhir():
+    if undo_stack.is_empty():
+        print("Belum ada riwayat aksi")
+        return None
+
+    aksi = undo_stack.peek()
+    print("Aksi terakhir:", aksi)
+    return aksi
