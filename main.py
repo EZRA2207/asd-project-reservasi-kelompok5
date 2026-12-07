@@ -5,6 +5,7 @@ Menu utama untuk menghubungkan fitur F1, F2, F3, F4, F5, dan F6.
 
 import sys
 from pathlib import Path
+from undo import undo_terakhir, lihat_aksi_terakhir
 
 # Menambahkan folder utama proyek ke jalur pencarian Python
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -41,6 +42,8 @@ def main():
         print("7. Tampilkan Seluruh Riwayat")
         print("8. Tampilkan Riwayat per Reservasi")
         print("9. Tampilkan Riwayat Terbaru (N Data)")
+        print("10. Undo Aksi Terakhir")
+        print("11. Lihat Aksi Terakhir")
         print("0. Keluar")
         print("-" * 40)
 
@@ -72,6 +75,12 @@ def main():
             
         elif pilihan == "9":
             tampilkan_riwayat_terbaru()
+        
+        elif pilihan == "10":
+            undo_terakhir(daftar_reservasi)
+
+        elif pilihan == "11":
+            lihat_aksi_terakhir()
 
         elif pilihan == "0":
             print("\nProgram diberhentikan. Terima kasih!\n")
