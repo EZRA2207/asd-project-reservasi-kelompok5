@@ -25,3 +25,25 @@ class Stack:
     # Menghitung jumlah data dalam Stack
     def size(self):
         return len(self.items)
+
+    
+# Stack untuk menyimpan riwayat aksi
+undo_stack = Stack()
+redo_stack = Stack()
+
+
+# Fungsi untuk merekam aksi
+def record_action(action):
+    undo_stack.push(action)
+
+    # Menghapus riwayat redo jika ada aksi baru
+    redo_stack.items.clear()
+
+    print("Aksi berhasil direkam:", action)
+
+
+record_action("Menambahkan reservasi A")
+record_action("Menambahkan reservasi B")
+
+print("Undo Stack:", undo_stack.items)
+print("Redo Stack:", redo_stack.items)
