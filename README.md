@@ -8,25 +8,24 @@ Semester 3, Tahun Ajaran 2026/2027
 
 Sistem Reservasi adalah program berbasis Command Line Interface (CLI) yang dibuat menggunakan Python untuk mengelola data reservasi tiket atau ruangan. Sistem ini membantu admin mencatat, menampilkan, mencari, memperbarui status, memfilter, dan menghapus data reservasi.
 
-Data reservasi disimpan menggunakan struktur data list of dictionary (Array of Struct), sesuai materi Algoritma dan Struktur Data Tahap 1. 
+Data reservasi disimpan menggunakan struktur data list of dictionary (Array of Struct), sesuai materi Algoritma dan Struktur Data Tahap 1.
 
 ## 2. Anggota Kelompok
 
-| No. | Nama Anggota | NIM | Tanggung Jawab |
-| :--- | :--- | :--- | :--- |
-| 1 | Gilang Ramadhani | [2508300027] | F1: Tambah reservasi baru |
-| 2 | Yosepius Richard Simu | [2508300030] | F2: Tampilkan semua reservasi |
-| 3 | Fitzartur Ezra Auriel | [2508300044] | F3: Cari reservasi |
-| 4 | Stevanus Noel Shanata | [2508300034] | F4: Update status reservasi |
-| 5 | | | F5: Filter reservasi berdasarkan status |
-| 6 | Yohanes Ananto P | [23083000005] | F6: Hapus reservasi |
+| No. | Nama Anggota          | NIM           | Tanggung Jawab                          |
+| :-- | :-------------------- | :------------ | :-------------------------------------- |
+| 1   | Gilang Ramadhani      | [2508300027]  | F1: Tambah reservasi baru               |
+| 2   | Yosepius Richard Simu | [2508300030]  | F2: Tampilkan semua reservasi           |
+| 3   | Fitzartur Ezra Auriel | [2508300044]  | F3: Cari reservasi                      |
+| 4   | Stevanus Noel Shanata | [2508300034]  | F4: Update status reservasi             |
+| 5   |                       |               | F5: Filter reservasi berdasarkan status |
+| 6   | Yohanes Ananto P      | [23083000005] | F6: Hapus reservasi                     |
 
 ## 3. Cara Menjalankan Program
 
 Pastikan komputer Anda sudah terinstal Python 3 (versi 3.8 ke atas). Ikuti langkah-langkah berikut untuk menjalankan program:
 
 1. Clone repository ini ke perangkat lokal Anda:
-
 
 git clone https://github.com/HumanCanAlive/asd-project-reservasi-kelompok2.git
 
@@ -59,23 +58,41 @@ F6: Hapus Reservasi — Menghapus data reservasi dari sistem yang didahului deng
 Berikut adalah pembagian tugas pengerjaan modul di dalam kelompok:
 
 Fitzartur Ezra Auriel -- (Ketua) -- Fitur 3 dan 5 Cari Reservasi dan filter reservasi berdasarkan status
+
 - Membuat struktur file github
 - Fitur 3 Cari Reservasi
 - Fitur 5 filter reservasi berdasarkan status
 - Menyusun README.md
 
 Gilang Ramadhani -- Fitur 1 dan 5 tambah reservasi baru dan filter reservasi berdasarkan status
+
 - Fitur 1 tambah reservasi baru
 - Fitur 5 filter reservasi berdasarkan status
 - Menyusun README.md
 - Memperbaiki beberapa isi fitur 4
 
-Yosepius Richard Simu -- Fitur 2 Tampilkan Semua Resevasi 
+Yosepius Richard Simu -- Fitur 2 Tampilkan Semua Resevasi
+
 - Fitur 2 Tampilkan Semua Resevasi
 - Menyusun Laporan
 
 Stevanus Noel Shanata -- Fitur 4 Update Status Reservasi
+
 - Fitur 4 Update Status Reservasi
 
 Yohanes Ananto P -- Fitur 6 Hapus Reservasi
+
 - Fitur Hapus Reservasi
+
+### Tahap 3: Fitur Undo dengan Stack
+
+- **U1: Modul Stack Undo (`undo.py`)** — Implementasi `class Stack` buatan sendiri (prinsip LIFO) dengan 5 operasi wajib: `push`, `pop`, `peek`, `is_empty`, dan `size`.
+- **U2: Rekam Aksi Otomatis** — Merekam entri aksi secara otomatis ke stack melalui fungsi `rekam_undo()` setiap kali F1 (Tambah), F4 (Update Status), atau F6 (Hapus) berhasil mengubah data.
+- **U3: Undo Aksi Terakhir (Menu 10)** — Membatalkan satu aksi paling baru di puncak stack dan mengembalikan data reservasi seperti semula, termasuk posisi indeks data yang dihapus.
+- **U4: Catat Undo ke Riwayat** — Mencatat setiap proses Undo yang berhasil ke dalam Doubly Linked List riwayat sebagai aksi `UNDO` dengan atribut `aksi_dibatalkan`.
+- **U5: Lihat Aksi Terakhir (Menu 11)** — Menampilkan jumlah aksi yang bisa dibatalkan dan detail aksi teratas menggunakan operasi `peek()` tanpa mengubah isi stack.
+
+### Pembagian Tugas Tahap 3
+
+- Pembuatan struktur `Stack` & fitur dasar Undo (`undo.py` - U1, U3, U5): _(-------)_
+- Integrasi perekaman otomatis (U2), pencatatan riwayat Undo (U4), pengujian, & update `README.md`: _(Yohanes Ananto P)_

@@ -3,6 +3,7 @@ Sistem Reservasi - Tahap 1
 Fitur: F4 Update Status Reservasi
 """
 from riwayat import catat_riwayat
+from undo import rekam_undo
 
 PILIHAN_STATUS = {
     "1": "Aktif",
@@ -56,6 +57,14 @@ def update_status_reservasi(daftar_reservasi: list) -> None:
 
     status_lama = reservasi.get("status", "Aktif")
 
+    # Validasi aturan status final (tidak bisa diubah lagi kecuali di-Undo)
+    if status_lama in ("Selesai", "Dibatalkan"):
+        print(
+            f"Error: Reservasi {reservasi.get('kode_reservasi', '-')} "
+            f"sudah berstatus final ('{status_lama}') dan tidak dapat diubah."
+        )
+        return
+
     print(f"\nKode Reservasi : {reservasi.get('kode_reservasi', '-')}")
     print(f"Nama Pemesan   : {reservasi.get('nama_pemesan', '-')}")
     print(f"Jenis Meja     : {reservasi.get('jenis', '-')}")
@@ -108,6 +117,10 @@ def update_status_reservasi(daftar_reservasi: list) -> None:
             nilai_lama=status_lama,
             nilai_baru=status_baru,
         )
+        rekam_undo(
+            aksi="UBAH_STATUS",
+            kode_reservasi=reservasi.get("kode_reservasi", "-"),
+            data_pulih=status_lama,
+        )
     else:
         print("Update status dibatalkan.")
-        

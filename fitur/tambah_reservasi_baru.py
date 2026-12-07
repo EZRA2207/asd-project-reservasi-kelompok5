@@ -4,6 +4,8 @@ Fitur: F1 Tambah Reservasi Baru (Konsep Restoran)
 
 import sys
 from riwayat import catat_riwayat
+from undo import rekam_undo
+
 
 def generate_kode_reservasi(daftar_reservasi: list) -> str:
     nomor = len(daftar_reservasi) + 1
@@ -12,6 +14,7 @@ def generate_kode_reservasi(daftar_reservasi: list) -> str:
         if not any(r["kode_reservasi"] == kode for r in daftar_reservasi):
             return kode
         nomor += 1
+
 
 def validasi_format_tanggal(tanggal: str) -> bool:
     if not tanggal or tanggal.count("-") != 2:
@@ -24,26 +27,30 @@ def validasi_format_tanggal(tanggal: str) -> bool:
         return False
     if not (tahun.isdigit() and bulan.isdigit() and hari.isdigit()):
         return False
-    
+
     angka_bulan = int(bulan)
     angka_hari = int(hari)
-    
+
     if angka_bulan < 1 or angka_bulan > 12:
         return False
     if angka_hari < 1 or angka_hari > 31:
         return False
     return True
 
+
 def normalisasi_jenis(jenis_input: str) -> str:
     jenis_bersih = jenis_input.strip().lower()
-    if jenis_bersih == "reguler": return "Reguler"
-    if jenis_bersih == "vip": return "VIP"
+    if jenis_bersih == "reguler":
+        return "Reguler"
+    if jenis_bersih == "vip":
+        return "VIP"
     return ""
+
 
 def cek_detail_meja(detail_input: str, jenis: str) -> bool:
     """Fungsi khusus untuk memvalidasi inputan detail meja"""
     detail_lower = detail_input.lower()
-    
+
     if jenis == "VIP":
         if "vip" not in detail_lower:
             print(f"Error: Input '{detail_input}' tidak valid. Karena Anda memilih VIP, detail harus mengandung kata 'VIP' (contoh: VIP-01).")
@@ -51,7 +58,7 @@ def cek_detail_meja(detail_input: str, jenis: str) -> bool:
         if "reg" in detail_lower or "reguler" in detail_lower:
             print("Error: Anda memilih VIP, detail meja tidak boleh mengandung kata 'Reguler/Reg'.")
             return False
-            
+
     elif jenis == "Reguler":
         if "reg" not in detail_lower and "reguler" not in detail_lower:
             print(f"Error: Input '{detail_input}' tidak valid. Karena Anda memilih Reguler, detail harus mengandung kata 'Reg' atau 'Reguler' (contoh: Reg-04).")
@@ -59,15 +66,16 @@ def cek_detail_meja(detail_input: str, jenis: str) -> bool:
         if "vip" in detail_lower:
             print("Error: Anda memilih Reguler, detail meja tidak boleh mengandung kata 'VIP'.")
             return False
-            
+
     return True
+
 
 def tambah_reservasi(daftar_reservasi: list) -> None:
     print("\n=== TAMBAH RESERVASI RESTORAN ===")
     print("(Ketik 'back' pada kolom mana pun untuk kembali ke input sebelumnya)\n")
 
     kode_reservasi = generate_kode_reservasi(daftar_reservasi)
-    
+
     nama_pemesan = ""
     jenis = ""
     detail = ""
@@ -89,7 +97,7 @@ def tambah_reservasi(daftar_reservasi: list) -> None:
     # 2. INPUT JENIS
     while True:
         jenis_input = input("Jenis Reservasi (Reguler/VIP): ").strip()
-        
+
         if jenis_input.lower() == "back":
             while True:
                 nama_input = input(f"Atas Nama (sebelumnya: {nama_pemesan}): ").strip()
@@ -102,7 +110,7 @@ def tambah_reservasi(daftar_reservasi: list) -> None:
                 nama_pemesan = nama_input
                 break
             continue
-            
+
         jenis = normalisasi_jenis(jenis_input)
         if not jenis:
             print("Error: Jenis hanya boleh 'Reguler' atau 'VIP'.")
@@ -112,7 +120,7 @@ def tambah_reservasi(daftar_reservasi: list) -> None:
     # 3. INPUT DETAIL MEJA
     while True:
         detail_input = input(f"Detail Meja (Ketik '{jenis.lower()}' + nomor, contoh: {jenis}-01): ").strip()
-        
+
         if detail_input.lower() == "back":
             while True:
                 jenis_input = input(f"Jenis Reservasi (sebelumnya: {jenis}) (Reguler/VIP): ").strip()
@@ -138,8 +146,7 @@ def tambah_reservasi(daftar_reservasi: list) -> None:
         if not detail_input:
             print("Error: Detail meja tidak boleh kosong.")
             continue
-            
-        # Panggil fungsi validasi
+
         if not cek_detail_meja(detail_input, jenis):
             continue
 
@@ -149,12 +156,11 @@ def tambah_reservasi(daftar_reservasi: list) -> None:
     # 4. INPUT TANGGAL
     while True:
         tanggal_input = input("Tanggal Kedatangan (YYYY-MM-DD): ").strip()
-        
+
         if tanggal_input.lower() == "back":
-            # JIKA USER KETIK BACK, MASUK KE LOOP DETAIL MEJA DENGAN VALIDASI LENGKAP
             while True:
                 detail_input = input(f"Detail Meja (sebelumnya: {detail}): ").strip()
-                
+
                 if detail_input.lower() == "back":
                     while True:
                         jenis_input = input(f"Jenis Reservasi (sebelumnya: {jenis}) (Reguler/VIP): ").strip()
@@ -176,12 +182,11 @@ def tambah_reservasi(daftar_reservasi: list) -> None:
                             continue
                         break
                     continue
-                    
+
                 if not detail_input:
                     print("Error: Detail meja tidak boleh kosong.")
                     continue
-                    
-                # Panggil fungsi validasi di sini juga
+
                 if not cek_detail_meja(detail_input, jenis):
                     continue
 
@@ -209,9 +214,8 @@ def tambah_reservasi(daftar_reservasi: list) -> None:
     }
     daftar_reservasi.append(reservasi_baru)
 
-
     print(f"\nReservasi {kode_reservasi} atas nama {nama_pemesan} berhasil ditambahkan.")
-    
+
     # --- CATAT RIWAYAT (R1) ---
     catat_riwayat(
         aksi="TAMBAH",
@@ -219,6 +223,13 @@ def tambah_reservasi(daftar_reservasi: list) -> None:
         nama_pemesan=nama_pemesan,
         nilai_lama="-",
         nilai_baru=f"{jenis}; {tanggal}",
+    )
+
+    # --- REKAM UNDO (U2) ---
+    rekam_undo(
+        aksi="TAMBAH",
+        kode_reservasi=kode_reservasi,
+        data_pulih="-",
     )
 
     print("\nProgram penambahan reservasi baru selesai.\n")
@@ -243,11 +254,10 @@ def main():
             tambah_reservasi(daftar_reservasi)
         elif pilihan == "0":
             print("\nProgram diberhentikan\n")
-            sys.exit() 
+            sys.exit()
         else:
             print("Pilihan tidak valid. Silakan coba lagi.")
 
 
 if __name__ == "__main__":
     main()
-

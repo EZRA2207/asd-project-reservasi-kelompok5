@@ -1,6 +1,6 @@
 """
-Sistem Reservasi - Tahap 2
-Modul Riwayat Booking menggunakan Doubly Linked List (R1 - R4)
+Sistem Reservasi - Tahap 2 & Tahap 3
+Modul Riwayat Booking menggunakan Doubly Linked List (R1 - R4 + U4)
 """
 
 from datetime import datetime
@@ -27,7 +27,6 @@ class DoublyLinkedListRiwayat:
         return self.head is None
 
     def insert_akhir(self, data: dict) -> None:
-        """Menambahkan node baru di akhir linked list dalam waktu O(1)."""
         node_baru = Node(data)
         if self.is_empty():
             self.head = node_baru
@@ -39,47 +38,48 @@ class DoublyLinkedListRiwayat:
         self.jumlah += 1
 
 
-# Instance global linked list riwayat dan penghitung nomor urut otomatis
 daftar_riwayat = DoublyLinkedListRiwayat()
 _counter_no_urut = 0
 
 
 def _cetak_header_tabel() -> None:
-    garis = "-" * 105
+    garis = "-" * 115
     print(garis)
     print(
-        f"{'No':<4} {'Waktu':<21} {'Aksi':<13} {'Kode':<8} "
-        f"{'Nama Pemesan':<18} {'Nilai Lama':<18} {'Nilai Baru':<18}"
+        f"{'No':<4} {'Waktu':<21} {'Aksi':<20} {'Kode':<8} "
+        f"{'Nama Pemesan':<18} {'Nilai Lama':<20} {'Nilai Baru':<20}"
     )
     print(garis)
 
 
 def _cetak_baris_riwayat(data: dict) -> None:
+    label_aksi = data["aksi"]
+    if data["aksi"] == "UNDO" and data.get("aksi_dibatalkan", "-") != "-":
+        label_aksi = f"UNDO ({data['aksi_dibatalkan']})"
+
     print(
-        f"{data['no_urut']:<4} {data['waktu']:<21} {data['aksi']:<13} "
+        f"{data['no_urut']:<4} {data['waktu']:<21} {label_aksi:<20} "
         f"{data['kode_reservasi']:<8} {data['nama_pemesan']:<18} "
-        f"{data['nilai_lama']:<18} {data['nilai_baru']:<18}"
+        f"{data['nilai_lama']:<20} {data['nilai_baru']:<20}"
     )
 
 
-# --- R1: CATAT RIWAYAT OTOMATIS ---
+# --- R1 & U4: CATAT RIWAYAT OTOMATIS ---
 def catat_riwayat(
     aksi: str,
     kode_reservasi: str,
     nama_pemesan: str,
     nilai_lama: str,
     nilai_baru: str,
+    aksi_dibatalkan: str = "-",
 ) -> None:
-    """
-    Mencatat satu riwayat perubahan ke dalam Doubly Linked List.
-    Dipanggil otomatis dari F1, F4, dan F6 saat aksi berhasil.
-    """
     global _counter_no_urut
     _counter_no_urut += 1
 
     riwayat_baru = {
         "no_urut": _counter_no_urut,
         "aksi": aksi,
+        "aksi_dibatalkan": aksi_dibatalkan,
         "kode_reservasi": kode_reservasi,
         "nama_pemesan": nama_pemesan,
         "nilai_lama": nilai_lama,
@@ -92,7 +92,6 @@ def catat_riwayat(
 
 # --- R2: TAMPILKAN SELURUH RIWAYAT ---
 def tampilkan_semua_riwayat() -> None:
-    """Menampilkan semua catatan riwayat dari terlama ke terbaru (head -> tail)."""
     print("\n" + "=" * 50)
     print("           SELURUH RIWAYAT RESERVASI")
     print("=" * 50)
@@ -105,10 +104,10 @@ def tampilkan_semua_riwayat() -> None:
     jumlah_tambah = 0
     jumlah_ubah = 0
     jumlah_hapus = 0
+    jumlah_undo = 0
 
     _cetak_header_tabel()
 
-    # Traversal dari head sampai ujung tanpa menyalin ke list Python
     current = daftar_riwayat.head
     while current is not None:
         data = current.data
@@ -120,20 +119,21 @@ def tampilkan_semua_riwayat() -> None:
             jumlah_ubah += 1
         elif data["aksi"] == "HAPUS":
             jumlah_hapus += 1
+        elif data["aksi"] == "UNDO":
+            jumlah_undo += 1
 
         current = current.next
 
-    print("-" * 105)
+    print("-" * 115)
     print(
         f"Ringkasan: TAMBAH {jumlah_tambah} | UBAH_STATUS {jumlah_ubah} | "
-        f"HAPUS {jumlah_hapus} | Total {daftar_riwayat.jumlah}"
+        f"HAPUS {jumlah_hapus} | UNDO {jumlah_undo} | Total {daftar_riwayat.jumlah}"
     )
     print("=" * 50)
 
 
 # --- R3: TAMPILKAN RIWAYAT PER RESERVASI ---
 def tampilkan_riwayat_per_reservasi() -> None:
-    """Mencari dan menampilkan riwayat berdasarkan kode reservasi (exact match)."""
     print("\n" + "=" * 50)
     print("         RIWAYAT PER KODE RESERVASI")
     print("=" * 50)
@@ -149,7 +149,6 @@ def tampilkan_riwayat_per_reservasi() -> None:
         print("=" * 50)
         return
 
-    # Cek apakah ada riwayat yang cocok (traversal langsung)
     jumlah_cocok = 0
     current = daftar_riwayat.head
     while current is not None:
@@ -169,14 +168,13 @@ def tampilkan_riwayat_per_reservasi() -> None:
             _cetak_baris_riwayat(current.data)
         current = current.next
 
-    print("-" * 105)
+    print("-" * 115)
     print(f"Menampilkan {jumlah_cocok} riwayat untuk reservasi {kode_cari.upper()}.")
     print("=" * 50)
 
 
 # --- R4: RIWAYAT TERBARU LEBIH DULU ---
 def tampilkan_riwayat_terbaru() -> None:
-    """Menampilkan N riwayat terbaru mundur dari tail menggunakan pointer prev."""
     print("\n" + "=" * 50)
     print("            RIWAYAT TERBARU (N DATA)")
     print("=" * 50)
@@ -196,7 +194,6 @@ def tampilkan_riwayat_terbaru() -> None:
 
     _cetak_header_tabel()
 
-    # Mulai dari tail (terbaru) dan mundur menggunakan pointer prev
     current = daftar_riwayat.tail
     ditampilkan = 0
     while current is not None and ditampilkan < n:
@@ -204,6 +201,6 @@ def tampilkan_riwayat_terbaru() -> None:
         ditampilkan += 1
         current = current.prev
 
-    print("-" * 105)
+    print("-" * 115)
     print(f"Menampilkan {ditampilkan} riwayat terbaru.")
     print("=" * 50)
