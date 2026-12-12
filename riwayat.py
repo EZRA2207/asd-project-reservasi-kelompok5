@@ -121,13 +121,16 @@ def tampilkan_semua_riwayat() -> None:
             jumlah_hapus += 1
         elif data["aksi"] == "UNDO":
             jumlah_undo += 1
+        elif data["aksi"] == "WAITING_NAIK":
+            jumlah_waiting_naik += 1
 
         current = current.next
 
     print("-" * 115)
     print(
         f"Ringkasan: TAMBAH {jumlah_tambah} | UBAH_STATUS {jumlah_ubah} | "
-        f"HAPUS {jumlah_hapus} | UNDO {jumlah_undo} | Total {daftar_riwayat.jumlah}"
+        f"HAPUS {jumlah_hapus} | UNDO {jumlah_undo}| "
+        f"WAITING_NAIK {jumlah_waiting_naik} | Total {daftar_riwayat.jumlah}"
     )
     print("=" * 50)
 
