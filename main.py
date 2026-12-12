@@ -18,6 +18,11 @@ from fitur.update_status_reservasi import update_status_reservasi
 from fitur.filter_reservasi_berdasarkan_status import filter_reservasi_berdasarkan_status
 from fitur.hapus_reservasi import hapus_reservasi
 
+# Import fungsi fitur Q3, Q4, dan Q6 (Tahap 4: Waiting List)
+from fitur.daftar_waiting_list import daftar_waiting_list
+from fitur.naikkan_waiting_list import naikkan_waiting_list
+from fitur.lihat_waiting_list import lihat_waiting_list
+
 # Import fungsi fitur R2 sampai R4 (Tahap 2)
 from riwayat import (
     tampilkan_semua_riwayat,
@@ -85,6 +90,16 @@ def main():
         elif pilihan == "11":
             lihat_aksi_terakhir()
 
+        elif pilihan == "12":
+            daftar_waiting_list(daftar_reservasi)
+        
+        elif pilihan == "13":
+            naikkan_waiting_list(daftar_reservasi)
+        
+        elif pilihan == "14":
+            lihat_waiting_list(daftar_reservasi)
+        
+        
         elif pilihan == "0":
             print("\nProgram diberhentikan. Terima kasih!\n")
             break
