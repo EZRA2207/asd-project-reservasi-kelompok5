@@ -5,6 +5,7 @@ Fitur: F1 Tambah Reservasi Baru (Konsep Restoran)
 import sys
 from riwayat import catat_riwayat
 from undo import rekam_undo
+from antrean import KUOTA_SLOT, hitung_penghuni, slot_penuh, jumlah_menunggu
 
 
 def generate_kode_reservasi(daftar_reservasi: list) -> str:
@@ -68,6 +69,23 @@ def cek_detail_meja(detail_input: str, jenis: str) -> bool:
             return False
 
     return True
+
+
+def tambah_reservasi_inti(daftar_reservasi: list, kode_reservasi: str, nama_pemesan: str,
+                          jenis: str, detail: str, tanggal: str, status: str = "Aktif") -> dict:
+    """Fungsi inti penambah reservasi (Tahap 4).
+    Hanya menambahkan data ke daftar. TIDAK merekam undo dan TIDAK mencatat riwayat.
+    Dipakai oleh F1 (yang lalu merekam undo + riwayat sendiri) dan oleh Q4 naik waiting list."""
+    reservasi_baru = {
+        "kode_reservasi": kode_reservasi,
+        "nama_pemesan": nama_pemesan,
+        "jenis": jenis,
+        "detail": detail,
+        "tanggal": tanggal,
+        "status": status,
+    }
+    daftar_reservasi.append(reservasi_baru)
+    return reservasi_baru
 
 
 def tambah_reservasi(daftar_reservasi: list) -> None:
@@ -203,17 +221,26 @@ def tambah_reservasi(daftar_reservasi: list) -> None:
         tanggal = tanggal_input
         break
 
+    # --- Q2 (Tahap 4): PEMERIKSAAN SLOT, dijalankan setelah semua validasi lama lolos ---
+        if slot_penuh(daftar_reservasi, detail, tanggal):
+            terisi = hitung_penghuni(daftar_reservasi, detail, tanggal)
+            print(
+                f"\nSlot {detail} pada {tanggal} tidak tersedia "
+                f"(terisi {terisi} dari {KUOTA_SLOT}). Gunakan menu Daftar waiting list.\n"
+            )
+            return
+    
+        menunggu = jumlah_menunggu(detail, tanggal)
+        if menunggu > 0:
+            print(
+                f"\nSlot {detail} pada {tanggal} tidak tersedia "
+                f"(ada {menunggu} pemesan di waiting list). Gunakan menu Daftar waiting list.\n"
+            )
+            return
+    
     # --- SIMPAN DATA ---
-    reservasi_baru = {
-        "kode_reservasi": kode_reservasi,
-        "nama_pemesan": nama_pemesan,
-        "jenis": jenis,
-        "detail": detail,
-        "tanggal": tanggal,
-        "status": "Aktif",
-    }
-    daftar_reservasi.append(reservasi_baru)
-
+    tambah_reservasi_inti(daftar_reservasi, kode_reservasi, nama_pemesan, jenis, detail, tanggal)
+    
     print(f"\nReservasi {kode_reservasi} atas nama {nama_pemesan} berhasil ditambahkan.")
 
     # --- CATAT RIWAYAT (R1) ---
