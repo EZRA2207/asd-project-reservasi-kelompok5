@@ -96,3 +96,42 @@ Yohanes Ananto P -- Fitur 6 Hapus Reservasi
 
 - Pembuatan struktur `Stack` & fitur dasar Undo (`undo.py` - U1, U3, U5): _(-------)_
 - Integrasi perekaman otomatis (U2), pencatatan riwayat Undo (U4), pengujian, & update `README.md`: _(Yohanes Ananto P)_
+
+## 6. Tahap 4: Waiting List dengan Queue
+
+Tahap 4 menambahkan **waiting list**: setiap slot (kombinasi detail meja dan tanggal) punya kapasitas. Jika slot penuh, pemesan baru masuk daftar tunggu, dan saat ada tempat kosong, pemesan yang **paling lama menunggu** dinaikkan lebih dulu menjadi reservasi Aktif. Struktur data yang dipakai adalah **Queue** (FIFO), satu antrean untuk setiap slot.
+
+**KUOTA_SLOT = 1** (konstanta di `antrean.py`): satu meja hanya boleh dipegang satu pemesan per tanggal. Reservasi berstatus Aktif atau Selesai menempati slot, sedangkan Dibatalkan tidak.
+
+### Fitur Tahap 4
+
+- **Q1: Modul Queue dan Waiting List per Slot (`antrean.py`)** — `class Queue` buatan sendiri (wadah `collections.deque`) dengan `enqueue`, `dequeue`, `front`, `is_empty`, `size`, dan `to_list` untuk tampilan, ditambah fungsi bantu slot (`hitung_penghuni`, `slot_penuh`, `slot_tersedia`).
+- **Q2: Pemeriksaan Slot pada F1** — F1 menolak slot yang penuh atau yang masih punya waiting list, lalu mengarahkan admin ke menu Daftar waiting list. Penolakan tidak merekam undo dan tidak mencatat riwayat.
+- **Q3: Daftar Waiting List (Menu 12)** — mendaftarkan pemesan ke waiting list untuk slot yang tidak tersedia. Kode reservasi tidak ditanyakan.
+- **Q4: Naikkan dari Waiting List (Menu 13)** — melihat pemesan terdepan dengan `front()`, lalu admin memilih `y` (naikkan), `t` (tidak jadi), atau `n` (kembali). Kode reservasi baru divalidasi sebelum `dequeue()`.
+- **Q5: Catat Riwayat dan Kosongkan Stack Undo** — setiap proses naik yang berhasil dicatat sebagai aksi `WAITING_NAIK`, lalu stack undo dikosongkan lewat `Stack.clear()`.
+- **Q6: Lihat Waiting List (Menu 14)** — menampilkan waiting list per slot dari yang paling lama menunggu, tanpa mengubah isi antrean.
+
+### Perubahan pada Tahap Sebelumnya
+
+- **F1 (`fitur/tambah_reservasi_baru.py`)** — ditambah pemeriksaan slot di akhir validasi, dan proses penyimpanan dipisah menjadi fungsi inti `tambah_reservasi_inti()` yang juga dipakai Q4.
+- **Riwayat (`riwayat.py`)** — ringkasan R2 menambah hitungan `WAITING_NAIK`.
+- **Undo (`undo.py`)** — `Stack` mendapat method `clear()` dan ada fungsi `kosongkan_undo()`.
+- **Menu (`main.py`)** — ditambah menu 12, 13, dan 14.
+
+### Pembagian Tugas Tahap 4
+
+- Q1 (`antrean.py`): _(Stevanus Noel Shanata)_
+- Q2 (pemeriksaan slot di F1): _(Stevanus Noel Shanata)_
+- Q3 (`fitur/daftar_waiting_list.py`): _(Stevanus Noel Shanata)_
+- Q4 dan Q5 (`fitur/naikkan_waiting_list.py`): _(Stevanus Noel Shanata)_
+- Q6 (`fitur/lihat_waiting_list.py`): _(Stevanus Noel Shanata)_
+- Pengujian (`uji_tahap4.py`) dan update `README.md`: _(Stevanus Noel Shanata)_
+
+### Cara Menjalankan Pengujian Tahap 4
+
+Jalankan dari folder utama proyek:
+
+python uji_tahap4.py
+
+Skrip ini menjalankan enam uji wajib (a sampai f) dan contoh alur lengkap dari Addendum 4.
