@@ -84,6 +84,23 @@ Yohanes Ananto P -- Fitur 6 Hapus Reservasi
 
 - Fitur Hapus Reservasi
 
+## Tahap 2: Riwayat Booking dengan Linked List
+
+Tahap 2 menambahkan modul riwayat booking (`riwayat.py`) untuk mencatat setiap perubahan data reservasi (`TAMBAH`, `UBAH_STATUS`, dan `HAPUS`) secara berurutan menggunakan struktur data **Linked List** buatan sendiri (dikembangkan dari *Singly Linked List* menjadi *Doubly Linked List* dengan pointer `head` dan `tail`).
+
+### Fitur Tahap 2
+
+- **R1: Catat Riwayat Otomatis** — Mencatat riwayat secara otomatis melalui `catat_riwayat()` ketika aksi berhasil pada F1 (Tambah), F4 (Update Status setelah valid), atau F6 (Hapus setelah konfirmasi `y`), menggunakan `insert_akhir()` tanpa menyalin kode pencatatan ke tiap fitur.
+- **R2: Tampilkan Seluruh Riwayat (Menu 7)** — Menelusuri linked list dari `head` hingga akhir untuk menampilkan tabel riwayat beserta ringkasan jumlah catatan per aksi (`TAMBAH`, `UBAH_STATUS`, `HAPUS`, dan total).
+- **R3: Tampilkan Riwayat per Reservasi (Menu 8)** — Mencari dan menampilkan riwayat berdasarkan kecocokan persis (*exact match*) kode reservasi, termasuk reservasi yang sudah dihapus dari daftar utama.
+- **R4: Riwayat Terbaru Lebih Dulu (Menu 9)** — Memanfaatkan *Doubly Linked List* dengan pointer `tail` dan `prev` untuk menampilkan `N` catatan terbaru dari yang paling baru ke yang lebih lama, lengkap dengan validasi nilai `N`.
+
+### Pembagian Tugas Tahap 2
+
+- Memperbarui kode yang ada di F4 dan F6 yang ada pada file `riwayat.py` : _(Gilang Ramadhani)_
+- Tampilan riwayat/menambahkan (R1, R2, R3, R4), Memperbarui kode di F1, integrasi menu di `main.py`, & update `README.md`: _(Fitzartur Ezra Auriel)_
+```[cite: 12, 13]
+
 ### Tahap 3: Fitur Undo dengan Stack
 
 - **U1: Modul Stack Undo (`undo.py`)** — Implementasi `class Stack` buatan sendiri (prinsip LIFO) dengan 5 operasi wajib: `push`, `pop`, `peek`, `is_empty`, dan `size`.
@@ -94,10 +111,10 @@ Yohanes Ananto P -- Fitur 6 Hapus Reservasi
 
 ### Pembagian Tugas Tahap 3
 
-- Pembuatan struktur `Stack` & fitur dasar Undo (`undo.py` - U1, U3, U5): _(-------)_
+- Pembuatan struktur `Stack` & fitur dasar Undo (`undo.py` - U1, U3, U5): _(Yosepius Richard Simu)_
 - Integrasi perekaman otomatis (U2), pencatatan riwayat Undo (U4), pengujian, & update `README.md`: _(Yohanes Ananto P)_
 
-## 6. Tahap 4: Waiting List dengan Queue
+### Tahap 4: Waiting List dengan Queue
 
 Tahap 4 menambahkan **waiting list**: setiap slot (kombinasi detail meja dan tanggal) punya kapasitas. Jika slot penuh, pemesan baru masuk daftar tunggu, dan saat ada tempat kosong, pemesan yang **paling lama menunggu** dinaikkan lebih dulu menjadi reservasi Aktif. Struktur data yang dipakai adalah **Queue** (FIFO), satu antrean untuk setiap slot.
 
