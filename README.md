@@ -99,7 +99,7 @@ Tahap 2 menambahkan modul riwayat booking (`riwayat.py`) untuk mencatat setiap p
 
 - Memperbarui kode yang ada di F4 dan F6 yang ada pada file `riwayat.py` : _(Gilang Ramadhani)_
 - Tampilan riwayat/menambahkan (R1, R2, R3, R4), Memperbarui kode di F1, integrasi menu di `main.py`, & update `README.md`: _(Fitzartur Ezra Auriel)_
-```[cite: 12, 13]
+
 
 ### Tahap 3: Fitur Undo dengan Stack
 
