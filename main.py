@@ -44,6 +44,9 @@ def main():
         print("9. Tampilkan Riwayat Terbaru (N Data)")
         print("10. Undo Aksi Terakhir")
         print("11. Lihat Aksi Terakhir")
+        print("12. Daftar Waiting List")
+        print("13. Naikkan dari Waiting List")
+        print("14. Lihat Waiting List")
         print("0. Keluar")
         print("-" * 40)
 
