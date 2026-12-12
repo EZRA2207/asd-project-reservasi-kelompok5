@@ -29,9 +29,21 @@ class Stack:
     def size(self):
         return len(self.items)
 
+    def clear(self):
+        """Tambahan Tahap 4: kosongkan stack lewat operasi Stack sendiri."""
+        while not self.is_empty():
+            self.pop()
+
 
 # Instance global stack undo
 undo_stack = Stack()
+
+
+# --- TAHAP 4: KOSONGKAN STACK SETELAH NAIK DARI WAITING LIST ---
+def kosongkan_undo() -> None:
+    """Dipanggil Q4 setelah proses naik berhasil. Naik dari waiting list adalah
+    titik final, sehingga aksi sebelumnya tidak boleh dibatalkan lagi."""
+    undo_stack.clear()
 
 
 # --- U2: FUNGSI REKAM AKSI OTOMATIS ---
