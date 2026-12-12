@@ -105,6 +105,7 @@ def tampilkan_semua_riwayat() -> None:
     jumlah_ubah = 0
     jumlah_hapus = 0
     jumlah_undo = 0
+    jumlah_waiting_naik = 0
 
     _cetak_header_tabel()
 
